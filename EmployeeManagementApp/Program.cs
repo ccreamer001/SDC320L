@@ -1,9 +1,9 @@
 ﻿/******************************************************************************
  * Author: Christopher Creamer
- * Date: November 22, 2026
+ * Date: November 29, 2026
  * Course: SDC320L Advanced Object-Oriented Programming Using C# LAB
- * Purpose: Main application entry point for the Employee Management System,
- *          demonstrating inheritance, composition, interfaces, and polymorphism.
+ * Purpose: Main entry point for Project Week 3 demonstrating abstraction,
+ *          multiple constructors, access specifiers, and polymorphic display.
  ******************************************************************************/
 
 using System;
@@ -15,35 +15,43 @@ namespace EmployeeManagementApp
     {
         static void Main(string[] args)
         {
-            ConsoleHelper.ShowWeek2Banner("Interfaces & Polymorphism", "Christopher Creamer");
+            Console.WriteLine("==========================================================================");
+            Console.WriteLine("Project Week 3 | Abstraction, Constructors, & Access Specifiers");
+            Console.WriteLine("Author: Christopher Creamer | Date: 11/29/2026");
+            Console.WriteLine("==========================================================================");
+            Console.WriteLine("Welcome to the Employee Management System (Week 3)!");
+            Console.WriteLine("Instructions: Enter '1' to display all employee summaries and pay,");
+            Console.WriteLine("'2' to add a sample salaried employee, or 'Q' to quit.\n");
 
             JobDetails devDept = new JobDetails("Software Engineering", "Building A, Suite 200");
             JobDetails hrDept = new JobDetails("Human Resources", "Building B, Suite 105");
 
+            // [INLINE DOC: Constructors & Abstraction] Instantiating derived classes via overloaded constructors
             List<Employee> employees = new List<Employee>
             {
-                new SalariedEmployee(101, "Sarah Jenkins", devDept, 85000.00m),
-                new HourlyEmployee(102, "Marcus Vance", hrDept, 24.50m, 40.0)
+                new SalariedEmployee(101, "Sarah Jenkins", devDept, 85000.00m, "ENG-101"),
+                new HourlyEmployee(102, "Marcus Vance", hrDept, 24.50m)
             };
 
             bool running = true;
             while (running)
             {
                 Console.WriteLine("\n--- Employee Management Menu ---");
-                Console.WriteLine("1. Display All Employees (Polymorphic Summary & Pay)");
+                Console.WriteLine("1. Display All Employees");
                 Console.WriteLine("2. Add Sample Employee");
                 Console.WriteLine("Q. Quit Application");
-                string input = ConsoleHelper.ReadMenuChoice("Select an option: ");
+                Console.Write("Select an option: ");
+
+                string input = Console.ReadLine()?.Trim() ?? string.Empty;
                 Console.WriteLine();
 
                 if (input == "1")
                 {
                     Console.WriteLine("Current Employee Records:");
+                    // [INLINE DOC: Abstraction & Access Specifiers] Calling public/abstract members on Employee
                     foreach (Employee emp in employees)
                     {
-                        // [INLINE DOC: Polymorphism] Invoking overridden summary and interface pay method
-                        IPayable payableEmp = emp;
-                        Console.WriteLine($"{emp.GetEmployeeSummary()} | Monthly Pay: ${payableEmp.CalculatePay():F2}");
+                        Console.WriteLine($"{emp.GetEmployeeSummary()} | Monthly Pay: ${emp.CalculatePay():F2}");
                     }
                 }
                 else if (input == "2")

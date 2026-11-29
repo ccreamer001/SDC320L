@@ -1,39 +1,50 @@
 /******************************************************************************
  * Author: Christopher Creamer
- * Date: November 22, 2026
+ * Date: November 29, 2026
  * Course: SDC320L Advanced Object-Oriented Programming Using C# LAB
- * Purpose: Abstract base class representing general organizational personnel,
- *          implementing IPayable and demonstrating Inheritance and Composition.
+ * Purpose: Abstract base class demonstrating abstraction, multiple constructors,
+ *          access specifiers, and JobDetails composition.
  ******************************************************************************/
 
 using System;
 
 namespace EmployeeManagementApp
 {
-    // [INLINE DOC: Interface implementation] Base class implements IPayable contract
+    // [INLINE DOC: Abstraction] Abstract base class defines shared contract & state
     public abstract class Employee : IPayable
     {
-        public int EmployeeId { get; set; }
-        public string FullName { get; set; }
+        // [INLINE DOC: Access Specifiers] Public read access; private/protected write control
+        public int EmployeeId { get; private set; }
+        public string FullName { get; protected set; }
+        public JobDetails JobInfo { get; protected set; }
 
-        // // COMPOSITION: JobDetails is composed within Employee
-        public JobDetails JobInfo { get; set; }
+        // Internal audit tag only needed inside Employee and derived classes
+        protected string InternalRecordCode { get; private set; }
 
-        // // Constructor for base class
-        public Employee(int employeeId, string fullName, JobDetails jobInfo)
+        // [INLINE DOC: Constructors] Primary constructor initializing core fields
+        protected Employee(int employeeId, string fullName, JobDetails jobInfo, string recordCode)
         {
             EmployeeId = employeeId;
-            FullName = fullName;
-            JobInfo = jobInfo;
+            FullName = string.IsNullOrWhiteSpace(fullName) ? "Unassigned Employee" : fullName.Trim();
+            JobInfo = jobInfo ?? throw new ArgumentNullException(nameof(jobInfo));
+            InternalRecordCode = string.IsNullOrWhiteSpace(recordCode) ? GenerateDefaultCode(employeeId) : recordCode.Trim();
         }
 
-        // // Virtual method to be overridden in derived classes (Polymorphism)
+        // [INLINE DOC: Constructors] Overloaded convenience constructor chaining to primary constructor
+        protected Employee(int employeeId, string fullName, JobDetails jobInfo)
+            : this(employeeId, fullName, jobInfo, $"EMP-{employeeId}")
+        {
+        }
+
+        // [INLINE DOC: Access Specifiers] Private helper used only within Employee
+        private static string GenerateDefaultCode(int id) => $"STD-{id:D4}";
+
         public virtual string GetEmployeeSummary()
         {
-            return $"ID: {EmployeeId} | Name: {FullName} | {JobInfo}";
+            return $"ID: {EmployeeId} ({InternalRecordCode}) | Name: {FullName} | {JobInfo}";
         }
 
-        // [INLINE DOC: Polymorphism] Abstract method overridden by derived classes
+        // [INLINE DOC: Abstraction] Forces derived classes to provide specific pay calculation
         public abstract decimal CalculatePay();
     }
 }
