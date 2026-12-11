@@ -1,6 +1,6 @@
 /******************************************************************************
  * Author: Christopher Creamer
- * Date: December 4, 2026
+ * Date: December 10, 2026
  * Course: SDC320L Advanced Object-Oriented Programming Using C# LAB
  * Purpose: Reusable console helper class for displaying banners, instructions,
  *          and validated user inputs across project milestones.
@@ -17,7 +17,7 @@ namespace EmployeeManagementApp
         public static void ShowWeek4Banner(string assignmentTitle, string authorName)
         {
             Console.WriteLine("==========================================================================");
-            Console.WriteLine($"Project Week 4 | {assignmentTitle} | Author: {authorName}");
+            Console.WriteLine($"Project Week 5 | {assignmentTitle} | Author: {authorName}");
             Console.WriteLine("==========================================================================");
             Console.WriteLine("Welcome to the Employee Management System (Week 4 - SQLite Persistence)!");
             Console.WriteLine("Instructions: Choose a menu option (1-5) to Create, Read, Update, or");
