@@ -10,7 +10,7 @@ An object-oriented C# (.NET) console application for managing employee records w
 - **SQLite Database Persistence (`EmployeeRepository`):** Implements full Create, Read, Update, and Delete (CRUD) operations backed by `Microsoft.Data.Sqlite`.
 
 ## Video Walkthrough
-- **Project & Code Walkthrough (~5 Minutes):** `[Insert YouTube Link Here]`
+- **Project & Code Walkthrough (~5 Minutes):** `[(https://youtu.be/taateJA67ZI)]`
 
 ## Project Summary
 The **Employee Management System** was developed across five iterative phases to bring together user interaction design, object-oriented architecture, encapsulation, and relational database persistence into a single cohesive .NET console application. Starting from initial user workflows and class design diagrams, the application evolved through inheritance, composition, interfaces, abstract methods, constructor overloading, and strict access specifiers before integrating SQLite CRUD operations via `Microsoft.Data.Sqlite`. Building the system incrementally reinforced how clean class boundaries, parameterized data access, and clear documentation work together in a maintainable software project.
